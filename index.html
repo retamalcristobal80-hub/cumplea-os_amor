@@ -1,0 +1,131 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Código secreto</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+}
+
+.lock{
+font-size:100px;
+margin-bottom:20px;
+}
+
+#display{
+font-size:30px;
+letter-spacing:10px;
+margin-bottom:20px;
+}
+
+.teclado{
+display:grid;
+grid-template-columns:repeat(3,80px);
+gap:10px;
+}
+
+.tecla{
+background:white;
+color:#ff4f81;
+font-size:25px;
+border-radius:50%;
+width:80px;
+height:80px;
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="candado" class="lock">🔒</div>
+
+<div id="display">______</div>
+
+<div class="teclado">
+
+<div class="tecla" onclick="numero(1)">1</div>
+<div class="tecla" onclick="numero(2)">2</div>
+<div class="tecla" onclick="numero(3)">3</div>
+<div class="tecla" onclick="numero(4)">4</div>
+<div class="tecla" onclick="numero(5)">5</div>
+<div class="tecla" onclick="numero(6)">6</div>
+<div class="tecla" onclick="numero(7)">7</div>
+<div class="tecla" onclick="numero(8)">8</div>
+<div class="tecla" onclick="numero(9)">9</div>
+<div></div>
+<div class="tecla" onclick="numero(0)">0</div>
+<div class="tecla" onclick="borrar()">←</div>
+
+</div>
+
+<script>
+
+let codigo="";
+const correcto="02042004";
+
+function numero(n){
+
+if(codigo.length<8){
+
+codigo+=n;
+
+mostrar();
+
+if(codigo.length==8){
+
+if(codigo==correcto){
+
+document.getElementById("candado").innerHTML="🔓";
+
+setTimeout(()=>{
+window.location="regalo.html";
+},1200);
+
+}else{
+
+codigo="";
+mostrar();
+
+}
+
+}
+
+}
+
+}
+
+function borrar(){
+codigo=codigo.slice(0,-1);
+mostrar();
+}
+
+function mostrar(){
+
+let texto=codigo.padEnd(8,"_");
+
+document.getElementById("display").innerHTML=texto;
+
+}
+
+</script>
+
+</body>
+</html>
+```

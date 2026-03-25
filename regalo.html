@@ -1,0 +1,59 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tu regalo</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+font-family:Arial;
+color:white;
+}
+
+.regalo{
+font-size:120px;
+cursor:pointer;
+transition:transform 0.3s;
+}
+
+.regalo:hover{
+transform:scale(1.2) rotate(10deg);
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Tengo un regalo para ti ❤️</h1>
+
+<div class="regalo" onclick="abrir()">🎁</div>
+
+<h2>Haz click para abrirlo</h2>
+
+<script>
+
+function abrir(){
+
+document.querySelector(".regalo").innerHTML="🎉";
+
+setTimeout(()=>{
+window.location="amor.html";
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
+```

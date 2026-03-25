@@ -1,0 +1,291 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestro amor</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+transition:0.5s;
+}
+
+.noche{
+background:#0f0f1a;
+color:#ffd6e7;
+}
+
+h1{
+margin-top:40px;
+}
+
+#contador{
+font-size:26px;
+margin-top:20px;
+}
+
+.boton-noche{
+position:fixed;
+top:20px;
+right:20px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* SOBRE */
+
+.sobre{
+margin:40px auto;
+width:200px;
+height:120px;
+background:#ff4f81;
+position:relative;
+cursor:pointer;
+border-radius:6px;
+}
+
+.tapa{
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:100px solid transparent;
+border-right:100px solid transparent;
+border-top:70px solid #ff758c;
+transition:0.6s;
+transform-origin:top;
+}
+
+.abierto .tapa{
+transform:rotateX(180deg);
+}
+
+.carta{
+display:none;
+width:70%;
+margin:20px auto;
+background:white;
+color:#444;
+padding:30px;
+border-radius:20px;
+font-size:20px;
+}
+
+.abierto + .carta{
+display:block;
+}
+
+/* GALERIA */
+
+.galeria{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+margin:40px;
+}
+
+.polaroid{
+background:white;
+padding:10px;
+border-radius:10px;
+transform:rotate(-3deg);
+}
+
+.polaroid img{
+width:220px;
+}
+
+/* MAPA */
+
+#mapa{
+width:70%;
+height:400px;
+margin:40px auto;
+border-radius:20px;
+}
+
+/* CORAZONES */
+
+.corazon{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:subir 6s linear infinite;
+}
+
+@keyframes subir{
+0%{transform:translateY(0)}
+100%{transform:translateY(-100vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<button class="boton-noche" onclick="modoNoche()">🌙 modo noche</button>
+
+<h1>❤️ Feliz Cumpleaños Mi Amor ❤️</h1>
+
+<div id="contador"></div>
+
+<!-- SOBRE -->
+
+<div class="sobre" onclick="abrirCarta(this)">
+<div class="tapa"></div>
+</div>
+
+<div class="carta">
+
+<p>
+Desde el 3 de septiembre del 2023 mi vida cambió completamente.
+</p>
+
+<p>
+Gracias por cada momento, cada abrazo y cada risa que hemos compartido.
+</p>
+
+<p>
+Hoy celebramos tu vida y lo feliz que soy de tenerte conmigo.
+</p>
+
+<p>
+Te amo muchísimo ❤️
+</p>
+
+</div>
+
+<!-- FOTOS -->
+
+<div class="galeria">
+
+<div class="polaroid"><img src="WhatsApp Image 2025-03-29 at 8.04.17 PM.jpeg"></div>
+<div class="polaroid"><img src="WhatsApp Image 2025-03-29 at 8.11.40 PM.jpeg"></div>
+<div class="polaroid"><img src="WhatsApp Image 2025-03-29 at 8.13.57 PM.jpeg"></div>
+<div class="polaroid"><img src="WhatsApp Image 2025-03-29 at 8.15.51 PM.jpeg"></div>
+
+</div>
+
+<h2>📍 El lugar donde nos conocimos</h2>
+
+<div id="mapa"></div>
+
+<audio autoplay loop>
+<source src="ytmp3free.cc_jay-wheeler-amor-de-febrero-letralyrics-youtubemp3free.org.mp3">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+/* CONTADOR */
+
+const inicio=new Date("2023-09-03T00:00:00");
+
+function actualizar(){
+
+const ahora=new Date();
+
+let diff=ahora-inicio;
+
+let segundos=Math.floor(diff/1000);
+
+let minutos=Math.floor(segundos/60);
+segundos%=60;
+
+let horas=Math.floor(minutos/60);
+minutos%=60;
+
+let dias=Math.floor(horas/24);
+horas%=24;
+
+let años=Math.floor(dias/365);
+dias%=365;
+
+let meses=Math.floor(dias/30);
+dias%=30;
+
+document.getElementById("contador").innerHTML=
+años+" años "+
+meses+" meses "+
+dias+" días "+
+horas+" horas "+
+minutos+" minutos "+
+segundos+" segundos";
+
+}
+
+setInterval(actualizar,1000);
+
+/* ABRIR CARTA + FUEGOS */
+
+function abrirCarta(sobre){
+
+sobre.classList.toggle("abierto");
+
+/* fuegos artificiales */
+
+confetti({
+particleCount:200,
+spread:120,
+origin:{y:0.6}
+});
+
+}
+
+/* MODO NOCHE */
+
+function modoNoche(){
+document.body.classList.toggle("noche");
+}
+
+/* CORAZONES */
+
+function corazon(){
+
+const c=document.createElement("div");
+
+c.className="corazon";
+
+c.innerHTML="❤️";
+
+c.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),6000);
+
+}
+
+setInterval(corazon,300);
+
+/* MAPA */
+
+var mapa=L.map('mapa').setView([-35.42846170039028, -71.67276258671762],13); 
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19
+}).addTo(mapa);
+
+L.marker([-35.42846170039028, -71.67276258671762]).addTo(mapa)
+.bindPopup("Aquí comenzó nuestra historia ❤️")
+.openPopup();
+
+</script>
+
+</body>
+</html>
+```
